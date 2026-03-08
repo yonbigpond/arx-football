@@ -783,7 +783,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;o
 <!-- HERO -->
 <section id="hero">
   <div class="hero-slides">
-    <div class="hero-slide active"></div>
+    <div class="hero-slide"></div>
     <div class="hero-slide"></div>
     <div class="hero-slide"></div>
     <div class="hero-slide"></div>
@@ -1336,6 +1336,8 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;o
         introMeta.style.display = 'none';
         introWord.style.display = 'none';
         document.body.classList.remove('loading');
+        // 인트로 완전 종료 후 히어로 슬라이드 시작
+        startHeroSlides();
       }, 50);
 
       /* 하단 요소 순차 등장 */
@@ -1433,7 +1435,7 @@ document.addEventListener('click',(e)=>{
 
 
 /* 히어로 슬라이드쇼 */
-function initHeroSlides(){
+function startHeroSlides(){
   const slides = document.querySelectorAll('.hero-slide');
   if(!slides.length) return;
   let cur = 0;
@@ -1444,7 +1446,7 @@ function initHeroSlides(){
     slides[cur].classList.add('active');
   }, 5000);
 }
-document.addEventListener('DOMContentLoaded', initHeroSlides);
+
 
 /* 섹션 슬라이드쇼 자동재생 */
 function secSlide(prefix, idx){
