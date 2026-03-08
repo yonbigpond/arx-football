@@ -259,22 +259,17 @@ nav.compact{height:54px}
   position:absolute;inset:0;
   background-size:cover;background-position:center;background-repeat:no-repeat;
   opacity:0;
-  animation:heroSlide 30s ease-in-out infinite;animation-fill-mode:both;
+  transition:opacity 1.2s ease-in-out;
 }
-.hero-slide:nth-child(1){background-image:url('/images/hero-1.jpg');animation-delay:-1.5s}
-.hero-slide:nth-child(2){background-image:url('/images/hero-2.jpg');animation-delay:5s}
-.hero-slide:nth-child(3){background-image:url('/images/hero-3.jpg');animation-delay:10s}
-.hero-slide:nth-child(4){background-image:url('/images/hero-4.jpg');animation-delay:15s}
-.hero-slide:nth-child(5){background-image:url('/images/hero-5.JPG');animation-delay:20s}
-.hero-slide:nth-child(6){background-image:url('/images/hero-6.jpg');animation-delay:25s}
+.hero-slide.active{opacity:1;}
+.hero-slide:nth-child(1){background-image:url('/images/hero-1.jpg')}
+.hero-slide:nth-child(2){background-image:url('/images/hero-2.jpg')}
+.hero-slide:nth-child(3){background-image:url('/images/hero-3.jpg')}
+.hero-slide:nth-child(4){background-image:url('/images/hero-4.jpg')}
+.hero-slide:nth-child(5){background-image:url('/images/hero-5.JPG')}
+.hero-slide:nth-child(6){background-image:url('/images/hero-6.jpg')}
 
-@keyframes heroSlide{
-  0%{opacity:0}
-  5%{opacity:1}
-  15%{opacity:1}
-  20%{opacity:0}
-  100%{opacity:0}
-}
+
 
 /* 오버레이 */
 .hero-overlay{
@@ -788,7 +783,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;o
 <!-- HERO -->
 <section id="hero">
   <div class="hero-slides">
-    <div class="hero-slide"></div>
+    <div class="hero-slide active"></div>
     <div class="hero-slide"></div>
     <div class="hero-slide"></div>
     <div class="hero-slide"></div>
@@ -1435,6 +1430,21 @@ document.addEventListener('click',(e)=>{
     toggle.classList.remove('open');
   }
 });
+
+
+/* 히어로 슬라이드쇼 */
+function initHeroSlides(){
+  const slides = document.querySelectorAll('.hero-slide');
+  if(!slides.length) return;
+  let cur = 0;
+  slides[cur].classList.add('active');
+  setInterval(()=>{
+    slides[cur].classList.remove('active');
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add('active');
+  }, 5000);
+}
+document.addEventListener('DOMContentLoaded', initHeroSlides);
 
 /* 섹션 슬라이드쇼 자동재생 */
 function secSlide(prefix, idx){
