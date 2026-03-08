@@ -259,9 +259,9 @@ nav.compact{height:54px}
   position:absolute;inset:0;
   background-size:cover;background-position:center;background-repeat:no-repeat;
   opacity:0;
-  animation:heroSlide 20s ease-in-out infinite;
+  animation:heroSlide 30s ease-in-out infinite;animation-fill-mode:both;
 }
-.hero-slide:nth-child(1){background-image:url('/images/hero-1.jpg');animation-delay:0s}
+.hero-slide:nth-child(1){background-image:url('/images/hero-1.jpg');animation-delay:-1.5s}
 .hero-slide:nth-child(2){background-image:url('/images/hero-2.jpg');animation-delay:5s}
 .hero-slide:nth-child(3){background-image:url('/images/hero-3.jpg');animation-delay:10s}
 .hero-slide:nth-child(4){background-image:url('/images/hero-4.jpg');animation-delay:15s}
@@ -978,9 +978,9 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;o
           </a>
         </div>
       </div>
-      <div class="sr d2">
+      <div class="d2">
 <div class="sec-slides" id="slides-academy" data-current="0">
-  <div class="sec-slide" style="background-image:url('/images/academy-1.jpg')"></div>
+  <div class="sec-slide active" style="background-image:url('/images/academy-1.jpg')"></div>
   <div class="sec-slide" style="background-image:url('/images/academy-3.jpg')"></div>
   <div class="sec-slide" style="background-image:url('/images/academy-4.jpg')"></div>
   <div class="sec-slide" style="background-image:url('/images/academy-5.jpg')"></div>
@@ -1004,7 +1004,6 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;o
   <div class="sec-slide-dot" onclick="secSlide('academy',8)"></div>
   <div class="sec-slide-dot" onclick="secSlide('academy',9)"></div>
   <div class="sec-slide-dot" onclick="secSlide('academy',10)"></div>
-  <div class="sec-slide-dot" onclick="secSlide('academy',11)"></div>
 </div>
         <ul class="f-list">
           <li class="f-row"><span class="f-lbl">취미반</span><span class="f-txt">아이들이 축구를 통해 긍정적인 경험과 추억을 쌓고 자연스럽게 축구를 좋아하게 되는 데 초점을 맞춥니다. 즐거운 분위기에서 기본기를 배우며 스스로 몰입하고 즐기는 과정을 통해 성장할 수 있도록 돕습니다.</span></li>
@@ -1021,9 +1020,9 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;o
 <div class="detail-sec" id="player">
   <div class="detail-inner">
     <div class="d-grid rev">
-      <div class="sr">
+      <div class="">
 <div class="sec-slides" id="slides-class" data-current="0">
-  <div class="sec-slide" style="background-image:url('/images/class-1.jpg')"></div>
+  <div class="sec-slide active" style="background-image:url('/images/class-1.jpg')"></div>
   <div class="sec-slide" style="background-image:url('/images/class-2.jpg')"></div>
   <div class="sec-slide" style="background-image:url('/images/class-3.jpg')"></div>
   <div class="sec-slide" style="background-image:url('/images/class-4.jpg')"></div>
@@ -1089,9 +1088,9 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;o
           </a>
         </div>
       </div>
-      <div class="sr d2">
+      <div class="d2">
 <div class="sec-slides" id="slides-futsal" data-current="0">
-  <div class="sec-slide" style="background-image:url('/images/futsal-3.jpg')"></div>
+  <div class="sec-slide active" style="background-image:url('/images/futsal-3.jpg')"></div>
   <div class="sec-slide" style="background-image:url('/images/futsal-4.jpg')"></div>
   <div class="sec-slide" style="background-image:url('/images/futsal-6.jpg')"></div>
   <div class="sec-slide" style="background-image:url('/images/futsal-7.jpg')"></div>
@@ -1105,7 +1104,6 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;o
   <div class="sec-slide-dot" onclick="secSlide('futsal',3)"></div>
   <div class="sec-slide-dot" onclick="secSlide('futsal',4)"></div>
   <div class="sec-slide-dot" onclick="secSlide('futsal',5)"></div>
-  <div class="sec-slide-dot" onclick="secSlide('futsal',6)"></div>
 </div>
         <ul class="f-list">
           <li class="f-row"><span class="f-lbl">클래스</span><span class="f-txt">스페인의 선진적인 풋살 교육 시스템을 그대로 녹여내어 자유롭고 건강한 분위기 속에서 진행됩니다. 레벨별 세분화된 클래스를 운영하여 초보자부터 숙련자까지 누구나 자신에게 맞는 도전을 즐길 수 있습니다.</span></li>
@@ -1121,9 +1119,9 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;o
 <div class="detail-sec" id="arxcf">
   <div class="detail-inner">
     <div class="d-grid rev">
-      <div class="sr">
+      <div class="">
 <div class="sec-slides" id="slides-team" data-current="0">
-  <div class="sec-slide" style="background-image:url('/images/team-1.jpg')"></div>
+  <div class="sec-slide active" style="background-image:url('/images/team-1.jpg')"></div>
   <div class="sec-slide" style="background-image:url('/images/team-2.jpg')"></div>
   <div class="sec-slide" style="background-image:url('/images/team-4.jpg')"></div>
 </div>
@@ -1427,7 +1425,18 @@ document.querySelectorAll('.mob-link').forEach(a=>{
 const toggle=document.getElementById('floatToggle');
 const panel=document.getElementById('floatPanel');
 toggle.addEventListener('click',()=>{
-  const open=panel.cl/* 섹션 슬라이드쇼 자동재생 */
+  const open=panel.classList.contains('open');
+  panel.classList.toggle('open',!open);
+  toggle.classList.toggle('open',!open);
+});
+document.addEventListener('click',(e)=>{
+  if(!panel.contains(e.target)&&!toggle.contains(e.target)){
+    panel.classList.remove('open');
+    toggle.classList.remove('open');
+  }
+});
+
+/* 섹션 슬라이드쇼 자동재생 */
 function secSlide(prefix, idx){
   const wrap = document.getElementById('slides-'+prefix);
   const dotsWrap = document.getElementById('dots-'+prefix);
